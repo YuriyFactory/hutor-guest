@@ -170,7 +170,7 @@
         </section>
 
         <div class="end">
-          <p>Хорошего отдыха! 🏡</p>
+          <p>Счастливого Нового года!!! 🎄</p>
           <button class="wifi-big" type="button" data-wifi>Go в интернет</button>
           <a class="secondary wide" href="#" data-back>← На главную</a>
         </div>
