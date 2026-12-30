@@ -246,3 +246,22 @@ dialog #wifi-done { margin-top: 20px; }
 .smoking-icon { float: left; margin: 0 10px 4px 0; }
 .smoking h2 { overflow: hidden; min-height: 35px; }
 .smoking p { clear: both; }
+
+/* Крупный и жирный текст правил */
+.intro p, .welcome-text { font-size: 20px; font-weight: 600; color: var(--text); }
+.rule-lead { font-size: 20px; font-weight: 600; }
+.bin .bin-main { font-size: 20px; font-weight: 800; }
+.why { font-size: 18px; font-weight: 600; color: var(--text); }
+.forbidden-list li { font-size: 17px; font-weight: 700; min-height: 52px; }
+.forbidden small { font-size: 14px; }
+.f-icon { font-size: 22px; }
+.muted, .extra-note { font-size: 17px; font-weight: 600; }
+.trouble, .trouble p { font-size: 18px; font-weight: 600; }
+.trouble h3 { font-size: 21px; }
+.specific h3 { font-size: 22px; }
+.specific li { font-size: 18px; font-weight: 600; line-height: 1.45; }
+.smoking h2 { font-size: 23px; }
+.smoking p { font-size: 18px; font-weight: 600; color: var(--text); line-height: 1.45; }
+.smoking .smoking-rule { font-size: 19px; font-weight: 800; }
+.end p { font-size: 20px; font-weight: 700; }
+@media (max-width: 380px) { .forbidden-list li { font-size: 15px; } }
