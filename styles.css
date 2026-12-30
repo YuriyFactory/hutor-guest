@@ -295,3 +295,11 @@ body { padding-top: env(safe-area-inset-top); }
   mask-image: linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%);
   mask-composite: intersect;
 }
+
+.wifi-inline { margin: 18px 0 14px; padding: 18px; border-radius: 22px; background: var(--surface, #fffaf2); border: 2px solid var(--accent); text-align: left; }
+.wifi-inline h2 { font-size: 24px; margin-bottom: 12px; text-align: center; }
+.wi-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 2px; border-bottom: 1px solid var(--border); }
+.wi-row span { font-size: 17px; color: var(--muted); font-weight: 600; }
+.wi-row strong { font-size: 24px; font-weight: 800; user-select: all; -webkit-user-select: all; }
+.wifi-inline .wifi-big { margin: 16px 0 8px; }
+.wi-hint { font-size: 16px; font-weight: 600; color: var(--muted); text-align: center; margin: 0; }

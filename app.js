@@ -171,7 +171,13 @@
 
         <div class="end">
           <p>Счастливого Нового года!!! 🎄</p>
-          <button class="wifi-big" type="button" data-wifi>Go в интернет</button>
+          <section class="wifi-inline" aria-labelledby="wifi-inline-title">
+            <h2 id="wifi-inline-title">📶 Go в интернет</h2>
+            <div class="wi-row"><span>Сеть</span><strong>${esc(CONTENT.wifi.name)}</strong></div>
+            <div class="wi-row"><span>Пароль</span><strong class="wi-pass">${esc(CONTENT.wifi.password)}</strong></div>
+            <button class="wifi-big" type="button" data-copy-inline>Скопировать пароль</button>
+            <p class="wi-hint">Откройте настройки Wi-Fi, выберите сеть ${esc(CONTENT.wifi.name)} и вставьте пароль.</p>
+          </section>
           <a class="secondary wide" href="#" data-back>← На главную</a>
         </div>
       </article>`;
@@ -201,6 +207,14 @@
     $("copy-password").textContent = "Скопировать пароль";
     $("copy-status").textContent = "";
   }
+  document.addEventListener("click", async e => {
+    const b = e.target.closest("[data-copy-inline]");
+    if (!b) return;
+    const v = CONTENT.wifi.password; let ok = false;
+    try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(v); ok = true; } } catch (_) {}
+    if (!ok) { const t = document.createElement("textarea"); t.value = v; t.setAttribute("readonly",""); t.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px"; document.body.appendChild(t); t.select(); t.setSelectionRange(0, v.length); try { ok = document.execCommand("copy"); } catch (_) {} t.remove(); }
+    b.textContent = ok ? "✓ Пароль скопирован" : "Скопируйте пароль вручную";
+  });
   document.addEventListener("click", e => { if (e.target.closest("[data-wifi]")) $("wifi-open").click(); });
   $("wifi-open").addEventListener("click", () => {
     resetCopy();
