@@ -49,7 +49,7 @@
         <div class="eyebrow">🏡 Загородный дом · Видное</div>
         <div class="scene-wrap">${illustration}</div>
         <h1>Хутор</h1>
-        <p class="welcome-text">Рады вам на Хуторе!<br>Одна минута — и вы знаете главное правило нашего дома.</p>
+        <p class="welcome-text">Рады вам на Хуторе!<br>Пара секунд — и вы знаете главное правило нашего дома.</p>
         <p class="choose">Выберите свою инструкцию</p>
         <div class="choices">
           <a class="choice choice-him" href="#him">
