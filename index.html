@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Демонстрационная инструкция для гостей дома «Хутор».">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f0e5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1c1915" media="(prefers-color-scheme: dark)">
+  <title>Хутор — инструкция для гостей</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏡%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./content.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <button class="wifi-strip" id="wifi-open" type="button" aria-haspopup="dialog" aria-controls="wifi-dialog">
+      <span class="wifi-label">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.5a15.5 15.5 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a4.7 4.7 0 0 1 6 0"/><circle cx="12" cy="19" r=".8" fill="currentColor"/></svg>
+        Подключиться к Wi-Fi
+      </span>
+      <span class="wifi-network" id="wifi-network"></span>
+    </button>
+  </header>
+
+  <main id="app" tabindex="-1">
+    <noscript><p>Для просмотра инструкции включите JavaScript.</p></noscript>
+  </main>
+
+  <dialog id="wifi-dialog" aria-labelledby="wifi-title">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <button class="sheet-close" id="wifi-close" type="button" aria-label="Закрыть">✕</button>
+    <h2 id="wifi-title">Подключиться к Wi-Fi</h2>
+    <div class="credentials">
+      <div><span>Название сети</span><strong id="sheet-network"></strong></div>
+      <div><span>Пароль</span><strong id="sheet-password"></strong></div>
+    </div>
+    <button class="primary" id="copy-password" type="button">Скопировать пароль</button>
+    <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+    <p class="hint" id="wifi-demo">Это демонстрационная версия: настоящий пароль здесь не указан.</p>
+    <p>В финальной версии на iPhone появится подключение одним нажатием. На Android скопируйте пароль и вставьте его в настройках Wi-Fi.</p>
+    <button class="secondary wide" id="wifi-done" type="button">Понятно</button>
+  </dialog>
+</body>
+</html>

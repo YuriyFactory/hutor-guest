@@ -1,0 +1,222 @@
+(() => {
+  "use strict";
+  const app = document.getElementById("app");
+  const dialog = document.getElementById("wifi-dialog");
+  const $ = id => document.getElementById(id);
+  const esc = value => String(value).replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[c]);
+  const badge = () => CONTENT.demo
+    ? '<span class="badge"><span aria-hidden="true">●</span> Пример текста — заменим на ваш</span>'
+    : "";
+
+  $("wifi-network").textContent = CONTENT.wifi.name;
+  $("sheet-network").textContent = CONTENT.wifi.name;
+  $("sheet-password").textContent = CONTENT.wifi.password;
+  $("wifi-demo").hidden = !CONTENT.demo;
+
+  const illustration = `
+    <svg class="scene" viewBox="0 0 360 170" role="img" aria-label="Уютный загородный дом среди зимних елей">
+      <circle cx="279" cy="42" r="25" fill="var(--sun)"/>
+      <path d="M0 136Q80 91 171 126T360 111V170H0Z" fill="var(--hill-back)"/>
+      <g fill="var(--tree)">
+        <path d="M42 48 19 83h12L10 111h17L8 137h68L57 111h16L53 83h13Z"/>
+        <path d="M309 65 290 94h10l-19 25h13l-17 23h64l-18-23h14l-18-25h10Z"/>
+        <path d="M88 88 73 111h9L68 132h10l-12 19h44l-12-19h10L93 111h9Z" opacity=".7"/>
+      </g>
+      <path d="M211 45h16v37h-16z" fill="var(--roof)"/>
+      <path d="M119 87 181 39l65 48v62h-127Z" fill="var(--house)"/>
+      <path d="M106 88 181 28l77 61-10 11-67-55-68 55Z" fill="var(--roof)"/>
+      <path d="M107 86 181 27l76 60" fill="none" stroke="var(--snow)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M169 149v-39a12 12 0 0 1 24 0v39Z" fill="var(--roof)"/>
+      <circle cx="187" cy="128" r="2" fill="var(--sun)"/>
+      <g fill="var(--sun)" stroke="var(--roof)" stroke-width="3">
+        <rect x="133" y="94" width="25" height="27" rx="3"/>
+        <rect x="207" y="94" width="25" height="27" rx="3"/>
+        <circle cx="181" cy="76" r="9"/>
+      </g>
+      <path d="M145.5 94v27M133 107h25M219.5 94v27M207 107h25" stroke="var(--roof)" stroke-width="2"/>
+      <path d="M0 145Q91 129 180 149T360 139V170H0Z" fill="var(--hill)"/>
+      <path d="M171 150h22l20 20h-63Z" fill="var(--path)"/>
+      <g fill="var(--snowflake)"><circle cx="28" cy="27" r="3"/><circle cx="105" cy="20" r="2.5"/><circle cx="327" cy="18" r="2"/><circle cx="236" cy="20" r="2"/><circle cx="342" cy="87" r="3"/><circle cx="12" cy="75" r="2"/><circle cx="267" cy="91" r="2.5"/><circle cx="77" cy="49" r="2"/></g>
+    </svg>`;
+
+  function start() {
+    document.body.dataset.view = "start";
+    document.title = "Хутор — инструкция для гостей";
+    app.innerHTML = `
+      <section class="welcome">
+        <div class="eyebrow">🏡 Загородный дом · Видное</div>
+        <div class="scene-wrap">${illustration}</div>
+        <h1>Хутор</h1>
+        <p class="welcome-text">Как хорошо, что вы приехали!<br>Снимайте верхнюю одежду, ставьте чайник и располагайтесь поудобнее.</p>
+        <p class="choose">Выберите свою инструкцию</p>
+        <div class="choices">
+          <a class="choice choice-him" href="#him">
+            <span class="choice-icon" aria-hidden="true">😎</span>
+            <span class="choice-copy"><strong>Ты же пацан?</strong><small>Инструкция для своих парней</small></span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="choice choice-her" href="#her">
+            <span class="choice-icon" aria-hidden="true">🌸</span>
+            <span class="choice-copy"><strong>Вы хрупкая леди?</strong><small>Инструкция для прекрасных дам</small></span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+        <p class="start-note">В каждой версии — главное правило о канализации<br>и всё остальное для удобного отдыха.</p>
+        ${CONTENT.demo ? '<div class="start-badge">' + badge() + '</div>' : ""}
+      </section>`;
+  }
+
+  function card(item) {
+    return `<details class="card">
+      <summary><span class="card-icon" aria-hidden="true">${esc(item.icon)}</span>
+      <span class="card-title">${esc(item.title)}</span>
+      <span class="chevron" aria-hidden="true"></span></summary>
+      <div class="card-body">${esc(item.text)}</div>
+    </details>`;
+  }
+
+  function instructions(key) {
+    const v = CONTENT[key];
+    const s = CONTENT.shared.sewage;
+    document.body.dataset.view = key;
+    document.title = v.title + " — Хутор";
+    app.innerHTML = `
+      <article>
+        <div class="page-nav">
+          <a class="back" href="#" data-back>← На главную</a>
+          ${badge()}
+        </div>
+        <div class="intro"><h1>${esc(v.title)}</h1><p>${esc(v.intro)}</p></div>
+
+        <section class="rule" aria-labelledby="rule-title">
+          <div class="rule-head">
+            <span class="rule-kicker">${esc(s.eyebrow)}</span>
+            <h2 id="rule-title">${esc(s.title)}</h2>
+            <p class="rule-lead">${esc(s.lead)}</p>
+          </div>
+          <div class="rule-body">
+            <div class="bin">
+              <span class="bin-icon" aria-hidden="true">🗑️</span>
+              <p class="bin-main">${esc(s.bin)}</p>
+            </div>
+            <p class="why">${esc(s.why)}</p>
+            <div class="forbidden">
+              <h3>${esc(s.forbiddenTitle)}</h3>
+              <ul class="forbidden-list">
+                ${s.forbidden.map(f => '<li><span class="f-icon" aria-hidden="true">'+esc(f.icon)+'</span><span>'+esc(f.label)+(f.note?'<small>'+esc(f.note)+'</small>':'')+'</span></li>').join("")}
+              </ul>
+              <p class="muted extra-note">${esc(s.extraNote || s.forbiddenNote)}</p>
+            </div>
+            <div class="trouble" id="trouble">
+              <h3 id="trouble-title">🚨 ${esc(s.troubleTitle)}</h3>
+              <p>${esc(s.trouble)}</p>
+              <div class="contact"><strong>${esc(s.host)}</strong><small>${esc(s.hostNote)}</small></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="smoking" aria-labelledby="smoking-title">
+          <div class="smoking-icon" aria-hidden="true">🚭</div>
+          <div>
+            <h2 id="smoking-title">${esc(CONTENT.shared.smoking.title)}</h2>
+            <p class="smoking-rule">${esc(CONTENT.shared.smoking.rule)}</p>
+            <p>${esc(CONTENT.shared.smoking.text)}</p>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-title">${esc(v.specificTitle)}</h2>
+          ${v.cards.map(c => `<div class="specific">
+            <h3><span aria-hidden="true">${esc(c.icon)}</span> ${esc(c.title)}</h3>
+            <ul>${c.items.map(i => "<li>" + esc(i) + "</li>").join("")}</ul>
+          </div>`).join("")}
+        </section>
+
+        <section class="section">
+          <h2 class="section-title">Остальное в доме</h2>
+          <p class="section-sub">Нажмите на пункт, чтобы открыть подсказку.</p>
+          <div class="cards">${v.extra.map(card).join("")}${CONTENT.shared.house.map(card).join("")}</div>
+        </section>
+
+        <div class="end">
+          <p>Хорошего отдыха! 🏡</p>
+          <a class="secondary wide" href="#" data-back>← На главную</a>
+          <a class="switch" href="#${key === "him" ? "her" : "him"}">${key === "him" ? "Посмотреть инструкцию для леди" : "Посмотреть инструкцию для пацана"}</a>
+        </div>
+      </article>`;
+  }
+
+  function render(focus = true) {
+    const hash = location.hash;
+    if (dialog.open) dialog.close();
+    if (hash === "#him" || hash === "#her") instructions(hash.slice(1));
+    else start();
+    window.scrollTo(0, 0);
+    if (focus) app.focus({ preventScroll: true });
+  }
+
+  document.addEventListener("click", event => {
+    const back = event.target.closest("[data-back]");
+    if (back) {
+      event.preventDefault();
+      history.pushState(null, "", location.pathname + location.search);
+      render();
+    }
+  });
+  window.addEventListener("hashchange", () => render());
+  window.addEventListener("popstate", () => render());
+
+  function resetCopy() {
+    $("copy-password").textContent = "Скопировать пароль";
+    $("copy-status").textContent = "";
+  }
+  $("wifi-open").addEventListener("click", () => {
+    resetCopy();
+    if (!dialog.open) dialog.showModal();
+  });
+  $("wifi-close").addEventListener("click", () => dialog.close());
+  $("wifi-done").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", event => {
+    if (event.target !== dialog) return;
+    const r = dialog.getBoundingClientRect();
+    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
+  });
+
+  $("copy-password").addEventListener("click", async () => {
+    const value = CONTENT.wifi.password;
+    let copied = false;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(value);
+        copied = true;
+      }
+    } catch (_) { /* используем запасной способ */ }
+    if (!copied) {
+      const ta = document.createElement("textarea");
+      ta.value = value;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px";
+      dialog.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, value.length);
+      try { copied = document.execCommand("copy"); } catch (_) {}
+      ta.remove();
+      $("copy-password").focus();
+    }
+    if (copied) {
+      $("copy-password").textContent = "✓ Пароль скопирован";
+      $("copy-status").textContent = "Теперь вставьте его в настройках Wi-Fi.";
+    } else {
+      const range = document.createRange();
+      range.selectNodeContents($("sheet-password"));
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      $("copy-status").textContent = "Не удалось скопировать автоматически. Пароль выделен — скопируйте его вручную.";
+    }
+  });
+
+  render(false);
+})();
