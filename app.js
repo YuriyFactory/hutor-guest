@@ -43,7 +43,7 @@
 
   function start() {
     document.body.dataset.view = "start";
-    document.title = "Хутор — инструкция для гостей";
+    document.title = "Встреча Нового года 2027";
     app.innerHTML = `
       <section class="welcome">
         <div class="eyebrow">🎄 Новый год на Хуторе</div>
@@ -81,7 +81,7 @@
     const v = CONTENT[key];
     const s = CONTENT.shared.sewage;
     document.body.dataset.view = key;
-    document.title = v.title + " — Хутор";
+    document.title = "Встреча Нового года 2027";
     app.innerHTML = `
       <article>
         <div class="page-nav">
