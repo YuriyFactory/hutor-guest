@@ -29,7 +29,6 @@ const CONTENT = {
         { icon: "🍳", label: "Еда и жир" },
         { icon: "🎈", label: "Презервативы" },
         { icon: "🧷", label: "Подгузники" },
-        { icon: "🐱", label: "Кошачий наполнитель" },
         { icon: "💊", label: "Лекарства" },
         { icon: "💇", label: "Волосы" }
       ],
