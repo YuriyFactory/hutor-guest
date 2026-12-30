@@ -134,6 +134,13 @@
           </div>`).join("")}
         </section>
 
+        <section class="smoking" aria-labelledby="heating-title">
+          <div class="smoking-icon" aria-hidden="true">🌡️</div>
+          <div>
+            <h2 id="heating-title">${esc(CONTENT.shared.heating.title)}</h2>
+            <p>${esc(CONTENT.shared.heating.text)}</p>
+          </div>
+        </section>
         <section class="smoking" aria-labelledby="breakage-title">
           <div class="smoking-icon" aria-hidden="true">🛠️</div>
           <div>
