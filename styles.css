@@ -271,3 +271,8 @@ dialog #wifi-done { margin-top: 20px; }
 .wifi-network { font-size: 15px; font-weight: 600; }
 .wifi-big { display: flex; width: 100%; align-items: center; justify-content: center; gap: 8px; min-height: 60px; margin: 22px 0 6px; padding: 14px 18px; border: 0; border-radius: 18px; background: var(--accent); color: #fff; font: inherit; font-size: 20px; font-weight: 800; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.15); }
 .end .wifi-big { margin: 14px 0; }
+
+/* Wi-Fi только после правил */
+.topbar { display: none !important; }
+body { padding-top: env(safe-area-inset-top); }
+.end .wifi-big { font-size: 18px; line-height: 1.3; }
