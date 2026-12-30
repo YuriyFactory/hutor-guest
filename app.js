@@ -141,6 +141,13 @@
             <p>${esc(CONTENT.shared.heating.text)}</p>
           </div>
         </section>
+        <section class="smoking" aria-labelledby="gate-title">
+          <div class="smoking-icon" aria-hidden="true">🚪</div>
+          <div>
+            <h2 id="gate-title">${esc(CONTENT.shared.gate.title)}</h2>
+            <p>${esc(CONTENT.shared.gate.text)}</p>
+          </div>
+        </section>
         <section class="smoking" aria-labelledby="breakage-title">
           <div class="smoking-icon" aria-hidden="true">🛠️</div>
           <div>
