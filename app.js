@@ -134,10 +134,12 @@
           </div>`).join("")}
         </section>
 
-        <section class="section">
-          <h2 class="section-title">Остальное в доме</h2>
-          <p class="section-sub">Нажмите на пункт, чтобы открыть подсказку.</p>
-          <div class="cards">${v.extra.map(card).join("")}${CONTENT.shared.house.map(card).join("")}</div>
+        <section class="smoking" aria-labelledby="breakage-title">
+          <div class="smoking-icon" aria-hidden="true">🛠️</div>
+          <div>
+            <h2 id="breakage-title">${esc(CONTENT.shared.breakage.title)}</h2>
+            <p>${esc(CONTENT.shared.breakage.text)}</p>
+          </div>
         </section>
 
         <div class="end">
