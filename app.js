@@ -112,7 +112,6 @@
             <div class="trouble" id="trouble">
               <h3 id="trouble-title">🚨 ${esc(s.troubleTitle)}</h3>
               <p>${esc(s.trouble)}</p>
-              <div class="contact"><strong>${esc(s.host)}</strong><small>${esc(s.hostNote)}</small></div>
             </div>
           </div>
         </section>
