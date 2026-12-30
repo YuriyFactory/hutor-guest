@@ -143,7 +143,6 @@
         <div class="end">
           <p>Хорошего отдыха! 🏡</p>
           <a class="secondary wide" href="#" data-back>← На главную</a>
-          <a class="switch" href="#${key === "him" ? "her" : "him"}">${key === "him" ? "Посмотреть инструкцию для леди" : "Посмотреть инструкцию для пацана"}</a>
         </div>
       </article>`;
   }
