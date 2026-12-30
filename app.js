@@ -47,7 +47,7 @@
     app.innerHTML = `
       <section class="welcome">
         <div class="eyebrow">🎄 Новый год на Хуторе</div>
-        <div class="scene-wrap">${illustration}</div>
+        <div class="scene-wrap sharzh"><img src="./sharzh.jpg" alt="Мы все за новогодним столом"></div>
         <h1>Хутор</h1>
         <p class="welcome-text">Друзья, как здорово встречать Новый год вместе!<br>Пара секунд — и ты знаешь, как комфортно встретить Новый год!</p>
         <p class="choose">Выбирай свой вариант</p>
