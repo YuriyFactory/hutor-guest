@@ -171,7 +171,7 @@
 
         <div class="end">
           <p>Хорошего отдыха! 🏡</p>
-          <button class="wifi-big" type="button" data-wifi>✅ Правила прочитал(а) — подключиться к Wi-Fi</button>
+          <button class="wifi-big" type="button" data-wifi>Go в интернет</button>
           <a class="secondary wide" href="#" data-back>← На главную</a>
         </div>
       </article>`;
