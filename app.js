@@ -140,6 +140,13 @@
             <p>${esc(CONTENT.shared.heating.text)}</p>
           </div>
         </section>
+        <section class="smoking" aria-labelledby="cinema-title">
+          <div class="smoking-icon" aria-hidden="true">🎬</div>
+          <div>
+            <h2 id="cinema-title">${esc(CONTENT.shared.cinema.title)}</h2>
+            <p>${esc(CONTENT.shared.cinema.text)}</p>
+          </div>
+        </section>
         <section class="smoking" aria-labelledby="gate-title">
           <div class="smoking-icon" aria-hidden="true">🚪</div>
           <div>
