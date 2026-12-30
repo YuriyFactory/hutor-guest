@@ -49,7 +49,7 @@
         <div class="eyebrow">🎄 Новый год на Хуторе</div>
         <div class="scene-wrap">${illustration}</div>
         <h1>Хутор</h1>
-        <p class="welcome-text">Гречманы, Евсюковы, Богдановы и Новиковы, как здорово встречать Новый год вместе!<br>Пара секунд — и ты знаешь главные правила нашего дома.</p>
+        <p class="welcome-text">Друзья, как здорово встречать Новый год вместе!<br>Пара секунд — и ты знаешь главные правила нашего дома.</p>
         <p class="choose">Выбирай свой вариант</p>
         <div class="choices">
           <a class="choice choice-him" href="#him">
