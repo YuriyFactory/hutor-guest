@@ -265,3 +265,9 @@ dialog #wifi-done { margin-top: 20px; }
 .smoking .smoking-rule { font-size: 19px; font-weight: 800; }
 .end p { font-size: 20px; font-weight: 700; }
 @media (max-width: 380px) { .forbidden-list li { font-size: 15px; } }
+
+/* Заметная кнопка Wi-Fi */
+.wifi-strip { min-height: 56px; font-size: 18px; font-weight: 800; }
+.wifi-network { font-size: 15px; font-weight: 600; }
+.wifi-big { display: flex; width: 100%; align-items: center; justify-content: center; gap: 8px; min-height: 60px; margin: 22px 0 6px; padding: 14px 18px; border: 0; border-radius: 18px; background: var(--accent); color: #fff; font: inherit; font-size: 20px; font-weight: 800; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.15); }
+.end .wifi-big { margin: 14px 0; }

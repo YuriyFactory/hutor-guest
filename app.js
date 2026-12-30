@@ -50,6 +50,7 @@
         <div class="scene-wrap">${illustration}</div>
         <h1>Хутор</h1>
         <p class="welcome-text">Рады вам на Хуторе!<br>Пара секунд — и ты знаешь главные правила нашего дома.</p>
+        <button class="wifi-big" type="button" data-wifi>📶 Подключиться к Wi-Fi</button>
         <p class="choose">Выберите свою инструкцию</p>
         <div class="choices">
           <a class="choice choice-him" href="#him">
@@ -171,6 +172,7 @@
 
         <div class="end">
           <p>Хорошего отдыха! 🏡</p>
+          <button class="wifi-big" type="button" data-wifi>📶 Подключиться к Wi-Fi</button>
           <a class="secondary wide" href="#" data-back>← На главную</a>
         </div>
       </article>`;
@@ -200,6 +202,7 @@
     $("copy-password").textContent = "Скопировать пароль";
     $("copy-status").textContent = "";
   }
+  document.addEventListener("click", e => { if (e.target.closest("[data-wifi]")) $("wifi-open").click(); });
   $("wifi-open").addEventListener("click", () => {
     resetCopy();
     if (!dialog.open) dialog.showModal();
