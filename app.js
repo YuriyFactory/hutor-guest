@@ -46,24 +46,24 @@
     document.title = "Хутор — инструкция для гостей";
     app.innerHTML = `
       <section class="welcome">
-        <div class="eyebrow">🏡 Загородный дом · Видное</div>
+        <div class="eyebrow">🎄 Новый год на Хуторе</div>
         <div class="scene-wrap">${illustration}</div>
         <h1>Хутор</h1>
-        <p class="welcome-text">Рады вам на Хуторе!<br>Пара секунд — и ты знаешь главные правила нашего дома.</p>
-        <p class="choose">Выберите свою инструкцию</p>
+        <p class="welcome-text">Гречманы, Евсюковы, Богдановы и Новиковы, как здорово встречать Новый год вместе!<br>Пара секунд — и ты знаешь главные правила нашего дома.</p>
+        <p class="choose">Выбирай свой вариант</p>
         <div class="choices">
           <a class="choice choice-him" href="#him">
             <span class="choice-icon" aria-hidden="true">😎</span>
-            <span class="choice-copy"><strong>Ты же пацан?</strong><small>Инструкция для своих парней</small></span>
+            <span class="choice-copy"><strong>Ты же пацан?</strong><small>Советы для своих парней</small></span>
             <span class="arrow" aria-hidden="true">→</span>
           </a>
           <a class="choice choice-her" href="#her">
             <span class="choice-icon" aria-hidden="true">🌸</span>
-            <span class="choice-copy"><strong>Вы хрупкая леди?</strong><small>Инструкция для прекрасных дам</small></span>
+            <span class="choice-copy"><strong>Вы хрупкая леди?</strong><small>Советы для прекрасных дам</small></span>
             <span class="arrow" aria-hidden="true">→</span>
           </a>
         </div>
-        <p class="start-note">Внутри — несколько важных просьб.<br>Обо всём остальном расскажем сами.</p>
+        <p class="start-note">Внутри — несколько дружеских советов.<br>Обо всём остальном расскажем сами.</p>
         ${CONTENT.demo ? '<div class="start-badge">' + badge() + '</div>' : ""}
       </section>`;
   }
